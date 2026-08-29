@@ -2,8 +2,6 @@
 
 Notebook da disciplina **Inteligência Artificial** (Engenharia de Controle e Automação — Câmpus Chapecó), Dinâmica/Desafio 01: primeiro contato prático com dois paradigmas clássicos de Machine Learning supervisionado, aplicados a um dataset industrial real de manutenção preditiva.
 
-> 📎 Este projeto é independente do repositório do **forno automatizado de tijolos** — é um trabalho de outra disciplina (Inteligência Artificial), mas documentado e organizado do mesmo jeito, pronto para subir no GitHub.
-
 ## 🎯 Objetivo
 
 Transformar dados brutos de sensores industriais em modelos preditivos, usando:
@@ -48,16 +46,4 @@ jupyter notebook Desafio01_ML_Regressao.ipynb
 ├── Desafio01_ML_Regressao.ipynb   → notebook principal (comentado)
 ├── requirements.txt                → dependências Python
 └── README.md                       → este arquivo
-```
-
-## 🚀 Como subir no GitHub
-
-```bash
-cd desafio01-ml-regressao-classificacao
-git init
-git add .
-git commit -m "Organiza e comenta o Desafio 01 de Machine Learning (regressão + KNN)"
-git branch -M main
-git remote add origin https://github.com/JonHelrighel/desafio01-ml-regressao-classificacao.git
-git push -u origin main
 ```
