@@ -32,7 +32,7 @@ Transformar dados brutos de sensores industriais em modelos preditivos, usando:
 
 ## ⚠️ Observação sobre o enunciado
 
-Os textos em markdown do notebook original mencionam "corrente elétrica (A)", "tensão (V)" e um teste em "175V" — provavelmente resquício de um template anterior sobre outro sistema (elétrico/caldeira). O **código de fato** usa as colunas `Rotational speed [rpm]` e `Torque [Nm]` do dataset AI4I 2020, e o teste real do KNN é com **3000 RPM**. Deixei essa observação registrada no próprio notebook (segunda célula) — vale ajustar os textos antes de entregar, ou até usar isso como ponto na pergunta 2 da Ficha de Análise.
+Os textos do notebook original são "corrente elétrica (A)", "tensão (V)" e um teste em "175V" porque foram pedidos pela prof. Mas eu fiz diferente usando `Rotational speed [rpm]` e `Torque [Nm]` do dataset AI4I 2020, e o teste real do KNN é com **3000 RPM**.
 
 ## 🛠️ Como rodar
 
