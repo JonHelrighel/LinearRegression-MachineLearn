@@ -2,7 +2,7 @@
 
 Notebook da disciplina **Inteligência Artificial** (Engenharia de Controle e Automação — Câmpus Chapecó), Dinâmica/Desafio 01: primeiro contato prático com dois paradigmas clássicos de Machine Learning supervisionado, aplicados a um dataset industrial real de manutenção preditiva.
 
-## 🎯 Objetivo
+## Objetivo
 
 Transformar dados brutos de sensores industriais em modelos preditivos, usando:
 
@@ -19,7 +19,7 @@ Transformar dados brutos de sensores industriais em modelos preditivos, usando:
 | `Torque [Nm]` | Saída (y) da Regressão Linear |
 | `Machine failure` | Saída (y) da Classificação KNN (0 = estável, 1 = falha) |
 
-## 🧠 O que foi feito, passo a passo
+## O que foi feito, passo a passo
 
 | Etapa | O que faz |
 |---|---|
@@ -28,18 +28,18 @@ Transformar dados brutos de sensores industriais em modelos preditivos, usando:
 | **3. Classificação KNN** | Treina um `KNeighborsClassifier(n_neighbors=3)` relacionando RPM → status da máquina, e testa o modelo com uma leitura de 3000 RPM, retornando o diagnóstico (Estável/Alerta) |
 | **4. Ficha de Análise** | Perguntas de reflexão sobre erro residual, decisão do classificador, efeito do hiperparâmetro `n_neighbors` e integração dos dois modelos num cenário real (caldeira industrial) — **para o(a) aluno(a) responder**, não foram respondidas aqui |
 
-## ⚠️ Observação sobre o enunciado
+## Observação sobre o enunciado
 
 Os textos do notebook original são "corrente elétrica (A)", "tensão (V)" e um teste em "175V" porque foram pedidos pela prof. Mas eu fiz diferente usando `Rotational speed [rpm]` e `Torque [Nm]` do dataset AI4I 2020, e o teste real do KNN é com **3000 RPM**.
 
-## 🛠️ Como rodar
+## Como rodar
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook Desafio01_ML_Regressao.ipynb
 ```
 
-## 📁 Estrutura
+## Estrutura
 
 ```
 .
