@@ -1,36 +1,20 @@
-# Desafio 01 — Do Dado ao Algoritmo (Machine Learning)
+# Regressão linear e KNN em dados de manutenção
 
-Notebook da disciplina **Inteligência Artificial** (Engenharia de Controle e Automação — Câmpus Chapecó), Dinâmica/Desafio 01: primeiro contato prático com dois paradigmas clássicos de Machine Learning supervisionado, aplicados a um dataset industrial real de manutenção preditiva.
+Notebook da disciplina de Inteligência Artificial, do curso de Engenharia de Controle e Automação do IFSC Câmpus Chapecó. Usa dados de sensores de uma máquina para prever o torque e a ocorrência de falha a partir da velocidade de rotação.
 
-## Objetivo
+<p align="center"><img src="midia/regressao.png" width="620" alt="Torque em função da rotação, com a reta da regressão"></p>
 
-Transformar dados brutos de sensores industriais em modelos preditivos, usando:
+## Dados
 
-1. **Regressão Linear** — prever um valor numérico contínuo (Torque, em Nm) a partir da velocidade de rotação (RPM).
-2. **Classificação (KNN — K-Nearest Neighbors)** — prever uma categoria (máquina **Estável** vs. **Alerta/Falha**) a partir da velocidade de rotação (RPM).
+O [AI4I 2020 Predictive Maintenance Dataset](https://raw.githubusercontent.com/SamyamoyRakshit/AI4I-2020-Predictive-Maintenance-Dataset__Linear-Regression/main/ai4i2020.csv) tem 10 mil leituras. O notebook baixa o arquivo sozinho e usa três colunas: rotação (RPM), torque (Nm) e falha (0 ou 1).
 
-## 📊 Dataset
+## Resultados
 
-[AI4I 2020 Predictive Maintenance Dataset](https://raw.githubusercontent.com/SamyamoyRakshit/AI4I-2020-Predictive-Maintenance-Dataset__Linear-Regression/main/ai4i2020.csv) — carregado diretamente via `pandas.read_csv` a partir de um CSV público no GitHub. Colunas usadas:
+**Regressão linear.** A reta encontrada foi `torque = 114,86 - 0,0487 × rotação`, com R² de 0,77. Ela acompanha os dados até uns 2000 RPM. Acima disso os pontos fazem uma curva e a reta erra, chegando a prever torque negativo.
 
-| Coluna | Papel |
-|---|---|
-| `Rotational speed [rpm]` | Entrada (X) — usada nos dois modelos |
-| `Torque [Nm]` | Saída (y) da Regressão Linear |
-| `Machine failure` | Saída (y) da Classificação KNN (0 = estável, 1 = falha) |
+**KNN com 3 vizinhos.** Para 3000 RPM, o modelo indica falha. Esse valor está um pouco acima da maior rotação dos dados, que é 2886 RPM. As falhas são só 3,4% das leituras.
 
-## O que foi feito, passo a passo
-
-| Etapa | O que faz |
-|---|---|
-| **1. Preparação do dataset** | Carrega o CSV público, seleciona as 3 colunas relevantes (RPM, Torque, Machine failure) |
-| **2. Regressão Linear** | Treina um `LinearRegression` do scikit-learn relacionando RPM → Torque, plota a reta de tendência sobre a nuvem de pontos reais e imprime coeficiente angular e intercepto |
-| **3. Classificação KNN** | Treina um `KNeighborsClassifier(n_neighbors=3)` relacionando RPM → status da máquina, e testa o modelo com uma leitura de 3000 RPM, retornando o diagnóstico (Estável/Alerta) |
-| **4. Ficha de Análise** | Perguntas de reflexão sobre erro residual, decisão do classificador, efeito do hiperparâmetro `n_neighbors` e integração dos dois modelos num cenário real (caldeira industrial) — **para o(a) aluno(a) responder**, não foram respondidas aqui |
-
-## Observação sobre o enunciado
-
-Os textos do notebook original são "corrente elétrica (A)", "tensão (V)" e um teste em "175V" porque foram pedidos pela prof. Mas eu fiz diferente usando `Rotational speed [rpm]` e `Torque [Nm]` do dataset AI4I 2020, e o teste real do KNN é com **3000 RPM**.
+O enunciado da atividade fala em corrente e tensão. Troquei pela rotação e pelo torque, que são as colunas do conjunto de dados.
 
 ## Como rodar
 
@@ -39,11 +23,8 @@ pip install -r requirements.txt
 jupyter notebook Desafio01_ML_Regressao.ipynb
 ```
 
-## Estrutura
+As perguntas da ficha de análise, no fim do notebook, são as do enunciado e estão sem resposta.
 
-```
-.
-├── Desafio01_ML_Regressao.ipynb   → notebook principal (comentado)
-├── requirements.txt                → dependências Python
-└── README.md                       → este arquivo
-```
+## Autor
+
+João Emiliano Helrighel Freitas ([@JonHelrighel](https://github.com/JonHelrighel))
